@@ -1,0 +1,69 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+exclude = ["vendor"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+rust-version = "1.91"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[workspace.dependencies]
+lite-common = { path = "crates/lite-common" }
+bounded-cache = { path = "crates/bounded-cache" }
+incremental-render = { path = "crates/incremental-render" }
+core-dom = { path = "crates/core-dom" }
+net = { path = "crates/net" }
+css-style = { path = "crates/css-style" }
+paint = { path = "crates/paint" }
+layout = { path = "crates/layout" }
+lite-engine = { path = "crates/lite-engine" }
+session = { path = "crates/session" }
+
+# External crates (ported Falco pipeline).
+ureq = { version = "2.10", default-features = false, features = ["gzip", "brotli", "tls"] }
+flate2 = "1.0"
+ab_glyph = "0.2"
+resvg = { version = "0.51", default-features = false, features = ["text", "fontdb"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp"] }
+base64 = "0.22"
+crc32fast = "1.4"
+anyhow = "1.0"
+url = "2.5"
+html5ever = "0.40"
+encoding_rs = "0.8"
+
+# JavaScript, in pure Rust.
+boa_engine = { version = "0.22", default-features = false, features = ["annex-b"] }
+arboard = { version = "3", default-features = false }
+getrandom = "0.4"
+sha1 = "0.10"
+sha2 = "0.10"
+
+# Window (browser-app only). Both are pure Rust.
+winit = "0.30"
+softbuffer = "0.4"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+# Unwinding on purpose: a panic while loading a hostile page is contained to
+# the loader thread and shown as an error page instead of killing the browser.
+panic = "unwind"
+
+# boa_ast 0.22.0 loses `this` in arrow functions inside arrow functions. The
+# copy only differs in `Scope::escape_this_in_enclosing_function_scope`.
+# boa_parser 0.22.0 refuses `const a = 1` with `, b = 2` in the next line. The
+# copy only differs in `parser/statement/declaration/lexical.rs`.
+[patch.crates-io]
+boa_ast = { path = "vendor/boa_ast" }
+boa_parser = { path = "vendor/boa_parser" }

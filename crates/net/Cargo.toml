@@ -1,0 +1,19 @@
+[package]
+name = "net"
+description = "Blocking HTTP fetch, cookies, cache and redirects (ported from Falco)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+bounded-cache.workspace = true
+lite-common.workspace = true
+ureq.workspace = true
+flate2.workspace = true
+anyhow.workspace = true
+encoding_rs.workspace = true
+url.workspace = true
+
+[lints]
+workspace = true

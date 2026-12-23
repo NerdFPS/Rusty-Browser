@@ -1,0 +1,10 @@
+[package]
+name = "lite-common"
+description = "Shared primitive types (geometry, ids, resource keys, string interning)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true

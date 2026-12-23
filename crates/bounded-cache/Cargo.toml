@@ -1,0 +1,13 @@
+[package]
+name = "bounded-cache"
+description = "In-memory cache with a hard byte budget, deterministic LRU/LFU eviction and invalidation events."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+lite-common.workspace = true
+
+[lints]
+workspace = true

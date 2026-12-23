@@ -1,0 +1,14 @@
+[package]
+name = "incremental-render"
+description = "Damage tracking for partial repaint, and the bridge that turns cache invalidations into region damage."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+lite-common.workspace = true
+bounded-cache.workspace = true
+
+[lints]
+workspace = true

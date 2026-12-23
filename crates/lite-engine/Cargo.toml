@@ -1,0 +1,20 @@
+[package]
+name = "lite-engine"
+description = "Render pipeline facade: HTML string to RGBA canvas."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+core-dom.workspace = true
+css-style.workspace = true
+paint.workspace = true
+layout.workspace = true
+lite-common.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+image.workspace = true

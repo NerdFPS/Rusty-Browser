@@ -1,0 +1,18 @@
+[package]
+name = "layout"
+description = "Layout engine: boxes, lines, and the display list."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+core-dom.workspace = true
+css-style.workspace = true
+paint.workspace = true
+lite-common.workspace = true
+net.workspace = true
+base64.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,27 @@
+[package]
+name = "browser-app"
+description = "Event-driven window that repaints only what changed."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "rust-lite-browser"
+path = "src/main.rs"
+
+[dependencies]
+bounded-cache.workspace = true
+incremental-render.workspace = true
+lite-common.workspace = true
+lite-engine.workspace = true
+net.workspace = true
+paint.workspace = true
+session.workspace = true
+arboard.workspace = true
+anyhow.workspace = true
+winit.workspace = true
+softbuffer.workspace = true
+
+[lints]
+workspace = true

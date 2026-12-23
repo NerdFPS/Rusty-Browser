@@ -1,0 +1,13 @@
+[package]
+name = "core-dom"
+description = "Live document, snapshot tree and HTML parser."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+html5ever.workspace = true
+
+[lints]
+workspace = true

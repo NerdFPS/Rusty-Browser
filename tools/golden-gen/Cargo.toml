@@ -1,0 +1,13 @@
+# Generates reference PNGs with the ORIGINAL Falco engine (../../../falco).
+# Kept out of the main workspace so Falco's dependency tree never leaks into it.
+[package]
+name = "golden-gen"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+falco = { path = "../../../falco", default-features = false, features = ["tls"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
