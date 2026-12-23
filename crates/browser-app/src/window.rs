@@ -197,7 +197,7 @@ fn icon_of(cursor: CursorType) -> CursorIcon {
 impl App {
     fn open_window(&self, event_loop: &ActiveEventLoop) -> anyhow::Result<Screen> {
         let attributes = Window::default_attributes()
-            .with_title("Rust Lite Browser")
+            .with_title("Rusty Browser")
             .with_inner_size(LogicalSize::new(self.size.0, self.size.1));
         let window = Rc::new(event_loop.create_window(attributes)?);
         let context = Context::new(Rc::clone(&window)).map_err(|e| anyhow!("{e}"))?;
@@ -300,7 +300,7 @@ impl App {
             return;
         };
         let title = tab.view.title().unwrap_or(&tab.url);
-        let title = format!("{title} - Rust Lite Browser");
+        let title = format!("{title} - Rusty Browser");
         if screen.window.title() != title {
             screen.window.set_title(&title);
         }

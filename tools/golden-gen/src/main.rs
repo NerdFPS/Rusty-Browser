@@ -2,7 +2,7 @@
 //! (the one its `--window` mode uses: legacy HTML parser, no JS) and writes
 //! `tests/golden/expected/<name>.png`.
 //!
-//! Usage (from rust-lite-browser/): cargo run --release --manifest-path tools/golden-gen/Cargo.toml
+//! Usage (from the root of the project): cargo run --release --manifest-path tools/golden-gen/Cargo.toml
 
 use std::fs;
 use std::path::Path;

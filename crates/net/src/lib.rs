@@ -11,7 +11,7 @@ use std::time::Duration;
 use url::Url;
 
 /// Looks like a common browser: many servers refuse anything else.
-pub const USER_AGENT: &str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) RustLiteBrowser/0.1 Safari/537.36";
+pub const USER_AGENT: &str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) RustyBrowser/0.1 Safari/537.36";
 
 const MAX_REDIRECTS: usize = 15;
 

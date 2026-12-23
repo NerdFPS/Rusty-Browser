@@ -107,7 +107,12 @@ pub fn profile() -> Option<PathBuf> {
         Some(dir) => PathBuf::from(dir),
         None => PathBuf::from(std::env::var_os("HOME")?).join(".config"),
     };
-    Some(base.join("rust-lite-browser"))
+    let (dir, old) = (base.join("rusty-browser"), base.join("rust-lite-browser"));
+    if !dir.exists() && old.is_dir() {
+        // The name the browser had before. If it stays there, start afresh.
+        let _ = std::fs::rename(old, &dir);
+    }
+    Some(dir)
 }
 
 pub fn downloads() -> PathBuf {

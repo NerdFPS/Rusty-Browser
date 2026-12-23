@@ -10,13 +10,13 @@ Precisa do Rust 1.91 ou mais novo e de um compilador C (usado pelo `ring`, do HT
 
 ```sh
 cargo build --release
-./target/release/rust-lite-browser https://www.rust-lang.org/
+./target/release/rusty-browser https://www.rust-lang.org/
 ```
 
 Sem janela, salvando uma imagem da página:
 
 ```sh
-rust-lite-browser --headless --screenshot pagina.png https://www.rust-lang.org/
+rusty-browser --headless --screenshot pagina.png https://www.rust-lang.org/
 ```
 
 `--help` mostra as outras opções.
