@@ -7,7 +7,7 @@ license.workspace = true
 rust-version.workspace = true
 
 [[bin]]
-name = "rusty-browser"
+name = "rusty-browser-lite"
 path = "src/main.rs"
 
 [dependencies]

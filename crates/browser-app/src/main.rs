@@ -12,7 +12,7 @@ use std::time::Duration;
 use anyhow::{bail, Context as _};
 
 const HELP: &str = "\
-Uso: rusty-browser [opções] [URL, arquivo.html ou busca]
+Uso: rusty-browser-lite [opções] [URL, arquivo.html ou busca]
 
   --stats               mostra telemetria (RAM dos caches, despejos, repintura parcial, tempo)
   --size LxA            tamanho da janela (padrão 1024x768)
